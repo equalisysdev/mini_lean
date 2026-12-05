@@ -3,30 +3,10 @@ Copyright (c) 2026 Théodore ROY-PARVULESCU. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Théodore ROY-PARVULESCU
 -/
-module
 
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Order.Filter.AtTopBot.Defs
-import Mathlib.Tactic
+import Mathlib.Topology.Instances.Real.Lemmas
 
-/-!
-# First Lean proofs
-
-Here you will find my first ever lean proofs so don't expect anything particullarly
-interesting, useful, or that is not in Mathlib since I am just doing that to learn the
-language
-
-## Proofs in this file
-
-A) Basic proofs
-- 0. One is one
-- 1. Squared number is positive
-
-B) Sequences
-- 0. Any arithmetic sequence with reason != 0 diverges
-
--/
+set_option linter.style.header false
 set_option linter.style.emptyLine false
 
 
@@ -64,21 +44,3 @@ public theorem sqared_nonneg (x : ℝ) : x^2 >= 0 := by
 
   · -- Case 3: x > 0
     exact mul_nonneg h.le h.le |>.trans_eq (by ring)
-
-
-
--- Any arithmetic sequence
-public noncomputable def arithmetic_u_n (n d : ℕ) (u_0 : ℝ) : ℝ :=
-  (n * d : ℝ) + u_0
-
-
-
--- For all arithmetic sequences U_n with reason q > 0
--- Let's prove the lim is +infinity
-
-open Filter
-
-lemma arithmetic_seq_pos_reason_diverges (d : ℕ) (u_0 : ℝ) (hd : d > 0) :
-    Tendsto (fun n : ℕ => arithmetic_u_n n d u_0) atTop atTop := by
-  rw [tendsto_atTop_atTop]
-  sorry
